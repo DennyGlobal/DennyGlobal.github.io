@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Authorization Received</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 520px; margin: 48px auto; padding: 0 20px; color: #111; }
+    code { display: block; padding: 12px; background: #f3f4f6; border-radius: 8px; word-break: break-all; margin: 12px 0; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111; color: #fff; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Authorization received</h2>
+  <p>Copy the authorization code below and send it to Grok Bot. You can close this page afterward.</p>
+  <code id="out">No code in URL</code>
+  <button id="copyBtn" style="display:none" onclick="navigator.clipboard.writeText(document.getElementById('out').textContent).then(()=>{this.textContent='Copied!';})">Copy code</button>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      document.getElementById('out').textContent = code;
+      document.getElementById('copyBtn').style.display = 'inline-block';
+    }
+  </script>
+</body>
+</html>
